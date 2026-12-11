@@ -52,7 +52,7 @@ class BMEDirectoryAuth(authentication.BaseAuthentication):
                 ExtendedUser.objects.create(
                     user=user,
                     orgId=meta_dict.get('niifPersonOrgID', username),
-                    affiliation=meta_dict.get('affiliation')
+                    affiliation=meta_dict.get('affiliation', '')
                 )
         set_database_user(user)
         if user:
